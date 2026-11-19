@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Living History & Gallery | Tubaste Yusuphu</title>
+  <meta name="description" content="Official photo archive and journey milestones of Tubaste Yusuphu. Community gatherings, faith milestones, and speaking history.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#0b0f17] text-slate-100 font-sans antialiased selection:bg-amber-500 selection:text-black">
+
+  <!-- ================= NAVBAR ================= -->
+  <nav class="sticky top-0 z-40 backdrop-blur-xl bg-[#0b0f17]/90 border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="profile.jpg" alt="Tubaste Yusuphu" class="w-10 h-10 rounded-full object-cover border border-amber-500/80" onerror="this.src='https://ui-avatars.com/api/?name=Tubaste+Yusuphu&background=f59e0b&color=0b0f17&bold=true';">
+        <span class="text-xl font-extrabold tracking-tight text-white">Tubaste <span class="text-amber-500">Yusuphu</span></span>
+      </a>
+      <div class="hidden md:flex items-center space-x-7 text-sm font-medium text-slate-300">
+        <a href="index.html" class="hover:text-amber-400">Home</a>
+        <a href="about.html" class="hover:text-amber-400">About</a>
+        <a href="work.html" class="hover:text-amber-400">Work</a>
+        <a href="videos.html" class="hover:text-amber-400">Videos</a>
+        <a href="community.html" class="hover:text-amber-400">Community</a>
+        <a href="gallery.html" class="text-amber-400 font-bold">Gallery</a>
+      </div>
+      <a href="https://www.youtube.com/channel/UCjREHM2Ieny7s2t3VzfFR4Q?sub_confirmation=1" target="_blank" 
+         class="hidden md:inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-4 py-2 rounded-full transition shadow-lg shadow-red-600/25">
+        <i class="fab fa-youtube"></i> Subscribe
+      </a>
+    </div>
+  </nav>
+
+  <!-- ================= HEADER / HERO ================= -->
+  <header class="py-16 px-6 max-w-5xl mx-auto text-center">
+    <span class="inline-block py-1 px-4 mb-3 text-xs font-semibold tracking-wider text-amber-400 uppercase bg-amber-500/10 border border-amber-500/20 rounded-full">
+      Memories • Milestones • Legacy
+    </span>
+    <h1 class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
+      The Journey in Pictures
+    </h1>
+    <p class="text-sm sm:text-base text-slate-400 max-w-2xl mx-auto leading-relaxed">
+      A living archive of where we started, what we've built, moments of fellowship, and milestones achieved along the way.
+    </p>
+
+    <!-- Category Filters -->
+    <div class="flex flex-wrap items-center justify-center gap-2 mt-8 text-xs font-medium">
+      <button onclick="filterGallery('all')" id="filter-all" class="filter-btn px-4 py-2 rounded-full bg-amber-500 text-black font-bold transition">All Moments</button>
+      <button onclick="filterGallery('community')" id="filter-community" class="filter-btn px-4 py-2 rounded-full bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition">Community & Fellowship</button>
+      <button onclick="filterGallery('speaking')" id="filter-speaking" class="filter-btn px-4 py-2 rounded-full bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition">Youth & Speaking</button>
+      <button onclick="filterGallery('milestones')" id="filter-milestones" class="filter-btn px-4 py-2 rounded-full bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition">Milestones & History</button>
+    </div>
+  </header>
+
+  <!-- ================= GALLERY GRID ================= -->
+  <main class="max-w-7xl mx-auto px-6 pb-24">
+    <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- ================= PHOTO ITEM 1 ================= -->
+      <div class="gallery-item community group relative bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden cursor-pointer hover:border-amber-500/50 transition duration-300 flex flex-col"
+           onclick="openLightbox('images/denver-fellowship.jpg', 'Denver Community Fellowship Gathering', 'Celebrating faith, community bonds, and collective growth.', 'Denver, Colorado', '2026')">
+        <div class="relative w-full aspect-[4/3] bg-slate-950 overflow-hidden">
+          <img src="images/denver-fellowship.jpg" alt="Denver Community Gathering" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80'">
+          <span class="absolute top-3 left-3 bg-black/70 backdrop-blur-md text-amber-400 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider border border-amber-500/20">
+            Denver Gathering
+          </span>
+          <span class="absolute top-3 right-3 bg-black/70 backdrop-blur-md text-slate-300 text-[10px] font-medium px-2 py-1 rounded-full">
+            2026
+          </span>
+        </div>
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="text-base font-bold text-white group-hover:text-amber-400 transition">Denver Community Gathering</h3>
+            <p class="text-xs text-slate-400 mt-1 line-clamp-2">Bringing brothers and sisters together in fellowship, prayer, and shared encouragement.</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500">
+            <span><i class="fas fa-location-dot text-amber-500/70 mr-1"></i>Denver, CO</span>
+            <span class="text-amber-400 font-semibold group-hover:underline">View Photo <i class="fas fa-arrow-right text-[9px]"></i></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= PHOTO ITEM 2 ================= -->
+      <div class="gallery-item community group relative bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden cursor-pointer hover:border-amber-500/50 transition duration-300 flex flex-col"
+           onclick="openLightbox('images/baptism-day.jpg', 'Baptism & Commitment Celebration', 'A sacred day witnessing lives renewed through faith and baptism.', 'Denver Fellowship', '2026')">
+        <div class="relative w-full aspect-[4/3] bg-slate-950 overflow-hidden">
+          <img src="images/baptism-day.jpg" alt="Baptism Day" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://images.unsplash.com/photo-1544427920-c49ccfb85579?auto=format&fit=crop&w=800&q=80'">
+          <span class="absolute top-3 left-3 bg-black/70 backdrop-blur-md text-sky-400 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider border border-sky-500/20">
+            Baptism Milestone
+          </span>
+          <span class="absolute top-3 right-3 bg-black/70 backdrop-blur-md text-slate-300 text-[10px] font-medium px-2 py-1 rounded-full">
+            2026
+          </span>
+        </div>
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="text-base font-bold text-white group-hover:text-amber-400 transition">Baptism Celebration</h3>
+            <p class="text-xs text-slate-400 mt-1 line-clamp-2">A sacred day documenting brothers and sisters taking their public step of faith.</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500">
+            <span><i class="fas fa-location-dot text-amber-500/70 mr-1"></i>Denver, CO</span>
+            <span class="text-amber-400 font-semibold group-hover:underline">View Photo <i class="fas fa-arrow-right text-[9px]"></i></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= PHOTO ITEM 3 ================= -->
+      <div class="gallery-item speaking group relative bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden cursor-pointer hover:border-amber-500/50 transition duration-300 flex flex-col"
+           onclick="openLightbox('images/youth-talk.jpg', 'Youth Mentorship & Direction Session', 'Speaking on decision-making, college, and discipline with local youth.', 'Aurora, Colorado', '2026')">
+        <div class="relative w-full aspect-[4/3] bg-slate-950 overflow-hidden">
+          <img src="images/youth-talk.jpg" alt="Youth Mentorship" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80'">
+          <span class="absolute top-3 left-3 bg-black/70 backdrop-blur-md text-emerald-400 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider border border-emerald-500/20">
+            Youth Talk
+          </span>
+          <span class="absolute top-3 right-3 bg-black/70 backdrop-blur-md text-slate-300 text-[10px] font-medium px-2 py-1 rounded-full">
+            2026
+          </span>
+        </div>
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="text-base font-bold text-white group-hover:text-amber-400 transition">Youth Mentorship Session</h3>
+            <p class="text-xs text-slate-400 mt-1 line-clamp-2">Engaging the next generation on finding their calling and avoiding procrastination.</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500">
+            <span><i class="fas fa-location-dot text-amber-500/70 mr-1"></i>Aurora, CO</span>
+            <span class="text-amber-400 font-semibold group-hover:underline">View Photo <i class="fas fa-arrow-right text-[9px]"></i></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= PHOTO ITEM 4 (Milestones / YouTube) ================= -->
+      <div class="gallery-item milestones group relative bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden cursor-pointer hover:border-amber-500/50 transition duration-300 flex flex-col"
+           onclick="openLightbox('images/studio-setup.jpg', 'First Studio Recording Setup', 'The humble beginnings where the first mindset videos were recorded.', 'Creative Space', '2025')">
+        <div class="relative w-full aspect-[4/3] bg-slate-950 overflow-hidden">
+          <img src="images/studio-setup.jpg" alt="First Studio Setup" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=80'">
+          <span class="absolute top-3 left-3 bg-black/70 backdrop-blur-md text-purple-400 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider border border-purple-500/20">
+            Origins
+          </span>
+          <span class="absolute top-3 right-3 bg-black/70 backdrop-blur-md text-slate-300 text-[10px] font-medium px-2 py-1 rounded-full">
+            2025
+          </span>
+        </div>
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="text-base font-bold text-white group-hover:text-amber-400 transition">First Studio Setup</h3>
+            <p class="text-xs text-slate-400 mt-1 line-clamp-2">Where the journey began. Proof that starting with whatever you have in hand is enough.</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500">
+            <span><i class="fas fa-video text-amber-500/70 mr-1"></i>Tubaste Studio</span>
+            <span class="text-amber-400 font-semibold group-hover:underline">View Photo <i class="fas fa-arrow-right text-[9px]"></i></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add more photos here by copying the block above! -->
+
+    </div>
+  </main>
+
+  <!-- ================= INTERACTIVE LIGHTBOX POPUP ================= -->
+  <div id="photoLightbox" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4 sm:p-6" onclick="closeLightbox(event)">
+    <div class="relative max-w-4xl w-full bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]" onclick="event.stopPropagation()">
+      
+      <!-- Close Button -->
+      <button onclick="closeLightbox()" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center transition border border-slate-700">
+        <i class="fas fa-times text-sm"></i>
+      </button>
+
+      <!-- Lightbox Large Image -->
+      <div class="relative w-full max-h-[60vh] bg-black flex items-center justify-center overflow-hidden">
+        <img id="lightboxImg" src="" alt="Expanded View" class="w-auto h-auto max-h-[60vh] max-w-full object-contain">
+      </div>
+
+      <!-- Details & Caption -->
+      <div class="p-6 bg-slate-950 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-slate-800">
+        <div class="space-y-1">
+          <div class="flex items-center gap-3">
+            <span id="lightboxYear" class="text-xs font-bold text-amber-400 bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/20">2026</span>
+            <span id="lightboxLocation" class="text-xs text-slate-400"><i class="fas fa-location-dot mr-1"></i>Denver, CO</span>
+          </div>
+          <h3 id="lightboxTitle" class="text-lg font-bold text-white">Event Title</h3>
+          <p id="lightboxDesc" class="text-xs text-slate-400 max-w-xl">Event description goes here.</p>
+        </div>
+
+        <!-- Share Button -->
+        <button onclick="shareCurrentPhoto()" class="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl border border-slate-700 transition shrink-0">
+          <i class="fas fa-share-nodes"></i> Share
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-900 py-10 text-center text-xs text-slate-500">
+    <p>© 2026 Tubaste Yusuphu. Dedicated to documenting the journey.</p>
+  </footer>
+
+  <!-- ================= GALLERY JAVASCRIPT ================= -->
+  <script>
+    // 1. Lightbox Controls
+    function openLightbox(imgUrl, title, desc, location, year) {
+      document.getElementById('lightboxImg').src = imgUrl;
+      document.getElementById('lightboxTitle').textContent = title;
+      document.getElementById('lightboxDesc').textContent = desc;
+      document.getElementById('lightboxLocation').innerHTML = `<i class="fas fa-location-dot mr-1 text-amber-500"></i>${location}`;
+      document.getElementById('lightboxYear').textContent = year;
+
+      const modal = document.getElementById('photoLightbox');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden'; // Stop background scrolling
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('photoLightbox');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // 2. Gallery Category Filter
+    function filterGallery(category) {
+      // Update buttons
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.className = 'filter-btn px-4 py-2 rounded-full bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition';
+      });
+      document.getElementById('filter-' + category).className = 'filter-btn px-4 py-2 rounded-full bg-amber-500 text-black font-bold transition';
+
+      // Filter cards
+      const items = document.querySelectorAll('.gallery-item');
+      items.forEach(item => {
+        if (category === 'all' || item.classList.contains(category)) {
+          item.style.display = 'flex';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    // 3. Share Photo Function
+    function shareCurrentPhoto() {
+      const title = document.getElementById('lightboxTitle').textContent;
+      if (navigator.share) {
+        navigator.share({
+          title: title,
+          text: `Check out this memory from Tubaste Yusuphu's journey: ${title}`,
+          url: window.location.href,
+        }).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(window.location.href);
+        alert('Gallery link copied to clipboard!');
+      }
+    }
+  </script>
+
+</body>
+</html>

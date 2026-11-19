@@ -3,19 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tubaste Yusuphu | Official Website</title>
-  <meta name="description" content="Official website of Tubaste Yusuphu. Mindset shifts, practical wisdom, and faith-driven community storytelling.">
+  <title>Tubaste Yusuphu | Official Creator & Speaker Hub</title>
+  <meta name="description" content="Official website of Tubaste Yusuphu. Mindset wisdom, faith reflections, community milestones, and motivational talks.">
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   
-  <!-- Google Fonts: Plus Jakarta Sans -->
+  <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- FontAwesome Icons -->
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 
   <script>
     tailwind.config = {
@@ -31,13 +30,33 @@
 </head>
 <body class="bg-[#0b0f17] text-slate-100 font-sans antialiased selection:bg-amber-500 selection:text-black">
 
+  <!-- ================= TOP ALERT BANNER ================= -->
+  <div id="siteAlertBanner" class="relative z-50 bg-gradient-to-r from-amber-600 via-amber-500 to-amber-600 text-slate-950 px-4 py-2.5 sm:px-6 transition-all duration-300 ease-in-out">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm font-medium mx-auto">
+        <span class="inline-flex items-center gap-1.5 bg-black/15 text-slate-950 font-bold px-2.5 py-0.5 rounded-full text-[11px] uppercase tracking-wider">
+          <span class="w-1.5 h-1.5 rounded-full bg-red-600 animate-ping"></span>
+          New Release
+        </span>
+        <p class="truncate sm:overflow-visible">
+          Watch the message: <strong class="font-extrabold underline underline-offset-2">"Change Starts Right Now"</strong>
+        </p>
+        <a href="https://www.youtube.com/watch?v=txXEsO16c3c" target="_blank" 
+           class="inline-flex items-center gap-1 bg-slate-950 hover:bg-slate-900 text-white font-semibold text-xs px-3 py-1 rounded-full transition ml-1 shrink-0">
+          Watch <i class="fas fa-arrow-right text-[10px]"></i>
+        </a>
+      </div>
+      <button type="button" onclick="dismissBanner()" aria-label="Dismiss banner"
+              class="text-slate-900/80 hover:text-black p-1 rounded-lg hover:bg-black/10 transition shrink-0">
+        <i class="fas fa-times text-sm"></i>
+      </button>
+    </div>
+  </div>
+
   <!-- ================= NAVBAR ================= -->
-  <nav class="sticky top-0 z-50 backdrop-blur-xl bg-[#0b0f17]/90 border-b border-slate-800/80">
+  <nav class="sticky top-0 z-40 backdrop-blur-xl bg-[#0b0f17]/90 border-b border-slate-800/80">
     <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-      
-      <!-- Logo & Profile Picture -->
-      <a href="#" class="flex items-center gap-3 group">
-        <!-- PHOTO SPOT: Place your small avatar file named 'profile.jpg' in the same folder -->
+      <a href="index.html" class="flex items-center gap-3 group">
         <img src="profile.jpg" alt="Tubaste Yusuphu" 
              class="w-10 h-10 rounded-full object-cover border border-amber-500/80 group-hover:scale-105 transition duration-200"
              onerror="this.src='https://ui-avatars.com/api/?name=Tubaste+Yusuphu&background=f59e0b&color=0b0f17&bold=true';">
@@ -46,428 +65,593 @@
         </span>
       </a>
 
-      <!-- Desktop Links -->
-      <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
-        <a href="#about" class="hover:text-amber-400 transition">About</a>
-        <a href="#pillars" class="hover:text-amber-400 transition">Mission</a>
-        <a href="#videos" class="hover:text-amber-400 transition">Videos</a>
-        <a href="#gallery" class="hover:text-amber-400 transition">Gallery</a>
-        <a href="#faq" class="hover:text-amber-400 transition">FAQ</a>
-        <a href="#contact" class="hover:text-amber-400 transition">Contact</a>
+      <div class="hidden md:flex items-center space-x-7 text-sm font-medium text-slate-300">
+        <a href="index.html" class="text-amber-400 font-bold transition" id="nav-home">Home</a>
+        <a href="about.html" class="hover:text-amber-400 transition" id="nav-about">About</a>
+        <a href="work.html" class="hover:text-amber-400 transition" id="nav-work">Work</a>
+        <a href="videos.html" class="hover:text-amber-400 transition" id="nav-videos">Videos</a>
+        <a href="community.html" class="hover:text-amber-400 transition" id="nav-community">Community</a>
+        <a href="#contact" class="hover:text-amber-400 transition" id="nav-contact">Contact</a>
       </div>
 
-      <!-- YouTube CTA Button -->
-      <div class="hidden md:block">
+      <div class="hidden md:flex items-center gap-3">
+        <button onclick="openPalette()" type="button" class="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-white px-3 py-1.5 rounded-full text-xs transition">
+          <i class="fas fa-search text-[11px] text-amber-400"></i>
+          <span>Search</span>
+          <kbd class="bg-slate-800 px-1.5 py-0.5 rounded text-[10px] text-slate-400 font-mono">⌘K</kbd>
+        </button>
+
         <a href="https://www.youtube.com/channel/UCjREHM2Ieny7s2t3VzfFR4Q?sub_confirmation=1" target="_blank" 
-           class="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition shadow-lg shadow-red-600/25">
+           class="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-4 py-2 rounded-full transition shadow-lg shadow-red-600/25">
           <i class="fab fa-youtube"></i> Subscribe
         </a>
       </div>
 
-      <!-- Mobile Menu Button -->
-      <button id="mobileMenuBtn" class="md:hidden text-slate-300 hover:text-white text-2xl focus:outline-none">
-        <i class="fas fa-bars"></i>
+      <!-- Hamburger Button -->
+      <button id="hamburgerBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" 
+              class="relative z-50 md:hidden flex flex-col justify-center items-center w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white focus:outline-none transition">
+        <span class="line line-1 block w-5 h-0.5 bg-current rounded-full transition-all duration-300 origin-center mb-1"></span>
+        <span class="line line-2 block w-5 h-0.5 bg-current rounded-full transition-all duration-300 origin-center mb-1"></span>
+        <span class="line line-3 block w-5 h-0.5 bg-current rounded-full transition-all duration-300 origin-center"></span>
       </button>
-    </div>
-
-    <!-- Mobile Navigation Dropdown -->
-    <div id="mobileMenu" class="hidden md:hidden px-6 pt-3 pb-6 border-b border-slate-800 bg-[#0f172a] space-y-3">
-      <a href="#about" class="block text-slate-300 py-1 font-medium">About</a>
-      <a href="#pillars" class="block text-slate-300 py-1 font-medium">Mission</a>
-      <a href="#videos" class="block text-slate-300 py-1 font-medium">Videos</a>
-      <a href="#gallery" class="block text-slate-300 py-1 font-medium">Gallery</a>
-      <a href="#faq" class="block text-slate-300 py-1 font-medium">FAQ</a>
-      <a href="#contact" class="block text-slate-300 py-1 font-medium">Contact</a>
-      <a href="https://www.youtube.com/channel/UCjREHM2Ieny7s2t3VzfFR4Q?sub_confirmation=1" target="_blank" 
-         class="inline-block mt-2 bg-red-600 text-white text-sm font-semibold px-5 py-2 rounded-full">
-        Subscribe on YouTube
-      </a>
     </div>
   </nav>
 
-  <!-- ================= HERO SECTION ================= -->
-  <header class="relative pt-24 pb-20 px-6 max-w-5xl mx-auto text-center">
-    <div class="inline-flex items-center gap-2 py-1.5 px-4 mb-6 text-xs font-semibold tracking-wider text-amber-400 uppercase bg-amber-500/10 border border-amber-500/20 rounded-full">
-      <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-      Official Creator & Community Hub
+  <!-- Mobile Drawer Backdrop & Menu -->
+  <div id="mobileDrawerBackdrop" class="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 ease-in-out md:hidden"></div>
+  <aside id="mobileDrawer" class="fixed top-0 right-0 z-40 w-72 h-full bg-[#0b0f17] border-l border-slate-800 p-6 flex flex-col justify-between transform translate-x-full transition-transform duration-300 ease-in-out md:hidden shadow-2xl">
+    <div>
+      <div class="flex items-center gap-3 pb-6 border-b border-slate-800/80">
+        <img src="profile.jpg" alt="Tubaste Yusuphu" class="w-10 h-10 rounded-full object-cover border border-amber-500/80" onerror="this.src='https://ui-avatars.com/api/?name=Tubaste+Yusuphu&background=f59e0b&color=0b0f17&bold=true';">
+        <div>
+          <h4 class="text-sm font-bold text-white">Tubaste <span class="text-amber-500">Yusuphu</span></h4>
+          <p class="text-[11px] text-slate-400">Creator & Speaker</p>
+        </div>
+      </div>
+      <nav class="mt-6 flex flex-col space-y-1.5 text-sm font-medium">
+        <a href="index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-amber-400 bg-slate-900"><i class="fas fa-house w-4"></i> Home</a>
+        <a href="about.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-300 hover:text-amber-400"><i class="fas fa-user w-4"></i> About Me</a>
+        <a href="work.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-300 hover:text-amber-400"><i class="fas fa-briefcase w-4"></i> Work</a>
+        <a href="videos.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-300 hover:text-amber-400"><i class="fas fa-film w-4"></i> Videos</a>
+        <a href="community.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-300 hover:text-amber-400"><i class="fas fa-church w-4"></i> Community</a>
+        <a href="#contact" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-300 hover:text-amber-400"><i class="fas fa-envelope w-4"></i> Contact</a>
+      </nav>
     </div>
-    
-    <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-tight text-white mb-6">
-      Wisdom for Today. <br class="hidden sm:inline">
-      <span class="bg-gradient-to-r from-amber-400 via-amber-200 to-amber-500 bg-clip-text text-transparent">
-        Strength for Tomorrow.
-      </span>
+    <div class="pt-6 border-t border-slate-800">
+      <a href="https://www.youtube.com/channel/UCjREHM2Ieny7s2t3VzfFR4Q?sub_confirmation=1" target="_blank" 
+         class="w-full inline-flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white font-semibold text-xs py-3 rounded-xl transition shadow-lg shadow-red-600/25">
+        <i class="fab fa-youtube"></i> Subscribe on YouTube
+      </a>
+    </div>
+  </aside>
+
+  <!-- ================= HERO ================= -->
+  <header class="py-20 px-6 max-w-5xl mx-auto text-center">
+    <span class="inline-block py-1 px-4 mb-4 text-xs font-semibold tracking-wider text-amber-400 uppercase bg-amber-500/10 border border-amber-500/20 rounded-full">
+      Mindset • Faith • Action
+    </span>
+    <h1 class="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-tight mb-6">
+      Transforming Perspectives,<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-200 to-amber-500">Inspiring Action.</span>
     </h1>
-
-    <p class="text-base sm:text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-      Welcome to the official home of Tubaste Yusuphu. Dedicated to actionable mindset shifts, practical life lessons, and inspiring community stories.
+    <p class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed mb-8">
+      Welcome to the official home of Tubaste Yusuphu. Practical wisdom for daily life, meaningful fellowship, and encouragement to start your journey today.
     </p>
-
-    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-      <a href="#videos" class="w-full sm:w-auto bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-8 py-3.5 rounded-xl transition shadow-xl shadow-amber-500/20">
-        <i class="fas fa-play text-xs mr-2"></i> Watch Content
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="videos.html" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-7 py-3 rounded-xl transition text-sm shadow-lg shadow-amber-500/20">
+        Watch Videos
       </a>
-      <a href="#about" class="w-full sm:w-auto bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold px-8 py-3.5 rounded-xl transition">
-        Learn My Story
+      <a href="work.html#booking" class="bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold px-7 py-3 rounded-xl transition text-sm">
+        Book Speaking
       </a>
-    </div>
-
-    <!-- Quick Stats Bar -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mt-16 p-4 rounded-2xl bg-slate-900/40 border border-slate-800/80">
-      <div class="p-3">
-        <p class="text-2xl sm:text-3xl font-bold text-white">Daily</p>
-        <p class="text-xs uppercase tracking-wider text-slate-400 mt-1">Growth Mindset</p>
-      </div>
-      <div class="p-3 border-l border-slate-800">
-        <p class="text-2xl sm:text-3xl font-bold text-white">Actionable</p>
-        <p class="text-xs uppercase tracking-wider text-slate-400 mt-1">Life Advice</p>
-      </div>
-      <div class="p-3 border-t md:border-t-0 md:border-l border-slate-800">
-        <p class="text-2xl sm:text-3xl font-bold text-white">Community</p>
-        <p class="text-xs uppercase tracking-wider text-slate-400 mt-1">Faith & Connection</p>
-      </div>
-      <div class="p-3 border-t md:border-t-0 border-l border-slate-800">
-        <p class="text-2xl sm:text-3xl font-bold text-white">Always</p>
-        <p class="text-xs uppercase tracking-wider text-slate-400 mt-1">Real Stories</p>
-      </div>
     </div>
   </header>
 
-  <!-- ================= ABOUT ME ================= -->
-  <section id="about" class="py-24 border-t border-slate-900 bg-slate-900/30">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        
-        <!-- Portrait Photo Frame -->
-        <div class="lg:col-span-5 relative">
-          <div class="w-full aspect-[4/5] rounded-3xl overflow-hidden border border-slate-800 bg-slate-900 shadow-2xl relative">
-            <!-- PHOTO SPOT: Place your main portrait named 'my-portrait.jpg' in the same folder -->
-            <img src="my-portrait.jpg" 
-                 alt="Tubaste Yusuphu" 
-                 class="w-full h-full object-cover"
-                 onerror="this.src='https://placehold.co/600x750/1e293b/f59e0b?text=Tubaste+Yusuphu+Portrait';">
-          </div>
-          <div class="absolute -bottom-6 -right-6 bg-slate-900 border border-slate-700 p-4 rounded-2xl shadow-xl flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-lg">
-              <i class="fas fa-check"></i>
-            </div>
-            <div>
-              <p class="text-xs text-slate-400 uppercase font-bold tracking-wider">Mission</p>
-              <p class="text-sm font-semibold text-white">Start Where You Are</p>
-            </div>
-          </div>
-        </div>
+  <!-- ================= DAILY SPARK (QUOTE GENERATOR) ================= -->
+  <section class="max-w-3xl mx-auto px-6 mb-20">
+    <div class="text-center mb-4">
+      <span class="text-[11px] font-bold tracking-widest text-amber-400 uppercase bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20">
+        Daily Perspective
+      </span>
+      <h2 class="text-2xl font-extrabold text-white mt-2">The Daily Spark</h2>
+    </div>
 
-        <!-- Bio Content -->
-        <div class="lg:col-span-7 space-y-6">
-          <div class="space-y-2">
-            <h2 class="text-xs uppercase tracking-widest text-amber-400 font-bold">About Tubaste Yusuphu</h2>
-            <h3 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
-              Honest Conversations on Life, Purpose, and Perseverance
-            </h3>
-          </div>
-          
-          <p class="text-slate-300 leading-relaxed">
-            I created this platform to offer straightforward perspectives on the challenges we all encounter. Whether you are navigating your education, figuring out your career direction, or working to strengthen your faith, the core truth remains: <strong class="text-white">change doesn't happen tomorrow; it starts with the actions you take today.</strong>
-          </p>
-
-          <p class="text-slate-400 leading-relaxed">
-            Alongside practical life advice, I am deeply committed to highlighting faith and cultural moments within our community—documenting baptisms, community milestones, and personal celebrations that remind us of where we come from and what holds us together.
-          </p>
-
-          <div class="pt-4 flex flex-wrap gap-3">
-            <span class="px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs font-semibold">
-              <i class="fas fa-bullseye text-amber-400 mr-1.5"></i> Mindset Growth
-            </span>
-            <span class="px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs font-semibold">
-              <i class="fas fa-graduation-cap text-amber-400 mr-1.5"></i> Practical Guidance
-            </span>
-            <span class="px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs font-semibold">
-              <i class="fas fa-users text-amber-400 mr-1.5"></i> Community Leadership
-            </span>
-          </div>
-        </div>
-
+    <div class="relative bg-gradient-to-br from-slate-900/90 to-slate-950/90 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl text-center">
+      <i class="fas fa-quote-left text-2xl text-amber-500/40 mb-3 block"></i>
+      <p id="quoteText" class="text-base sm:text-xl font-bold text-white leading-relaxed min-h-[4rem] flex items-center justify-center transition-opacity duration-300">
+        "Waiting for the perfect moment is just fear wearing a mask. Real change doesn't wait; it starts right now."
+      </p>
+      <div class="text-xs text-amber-400 font-semibold tracking-wide mt-2" id="quoteSource">
+        — Tubaste Yusuphu (from "Change Starts Right Now")
+      </div>
+      <div class="pt-5 mt-5 border-t border-slate-800/80 flex flex-wrap items-center justify-center gap-3">
+        <button onclick="nextQuote()" class="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs transition shadow-lg shadow-amber-500/20">
+          <i class="fas fa-rotate"></i> New Spark
+        </button>
+        <button onclick="copyQuote()" id="copyBtn" class="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium px-4 py-2 rounded-xl text-xs border border-slate-700 transition">
+          <i class="fas fa-copy"></i> <span id="copyText">Copy</span>
+        </button>
+        <button onclick="shareWhatsApp()" class="inline-flex items-center gap-2 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/30 font-medium px-4 py-2 rounded-xl text-xs transition">
+          <i class="fab fa-whatsapp"></i> Share
+        </button>
       </div>
     </div>
   </section>
 
-  <!-- ================= MISSION & VALUES ================= -->
-  <section id="pillars" class="py-24 border-t border-slate-900 max-w-6xl mx-auto px-6">
-    <div class="text-center max-w-xl mx-auto mb-16">
-      <h2 class="text-xs uppercase tracking-widest text-amber-400 font-bold mb-2">Our Values</h2>
-      <h3 class="text-3xl font-extrabold text-white">Built On Three Fundamentals</h3>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      <div class="p-8 bg-slate-900/50 border border-slate-800/80 rounded-2xl hover:border-slate-700 transition">
-        <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-xl mb-6">
-          <i class="fas fa-compass"></i>
-        </div>
-        <h4 class="text-xl font-bold text-white mb-3">Clarity & Wisdom</h4>
-        <p class="text-slate-400 text-sm leading-relaxed">
-          Examining the decisions we make daily—from understanding needs versus wants to deciphering the genuine direction of your education and career.
-        </p>
+  <!-- ================= SHORTS CAROUSEL ================= -->
+  <section class="max-w-6xl mx-auto px-6 mb-24">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <span class="text-[11px] font-bold tracking-widest text-red-400 uppercase bg-red-500/10 px-3 py-1 rounded-full border border-red-500/20">
+          Short-Form Wisdom
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Shorts Spotlight</h2>
       </div>
-
-      <div class="p-8 bg-slate-900/50 border border-slate-800/80 rounded-2xl hover:border-slate-700 transition">
-        <div class="w-12 h-12 rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center text-xl mb-6">
-          <i class="fas fa-fire"></i>
-        </div>
-        <h4 class="text-xl font-bold text-white mb-3">Self-Discipline</h4>
-        <p class="text-slate-400 text-sm leading-relaxed">
-          Overcoming procrastination and excuses. Practical encouragement focused on small, daily commitments that yield lasting personal transformation.
-        </p>
-      </div>
-
-      <div class="p-8 bg-slate-900/50 border border-slate-800/80 rounded-2xl hover:border-slate-700 transition">
-        <div class="w-12 h-12 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center text-xl mb-6">
-          <i class="fas fa-church"></i>
-        </div>
-        <h4 class="text-xl font-bold text-white mb-3">Community & Faith</h4>
-        <p class="text-slate-400 text-sm leading-relaxed">
-          Celebrating gatherings, worship, and service that uplift individuals and keep community members bonded and supported.
-        </p>
+      <div class="flex items-center gap-2">
+        <button onclick="scrollShorts('left')" class="w-9 h-9 rounded-full bg-slate-900 border border-slate-800 hover:bg-slate-800 text-slate-300 flex items-center justify-center transition">
+          <i class="fas fa-chevron-left text-xs"></i>
+        </button>
+        <button onclick="scrollShorts('right')" class="w-9 h-9 rounded-full bg-slate-900 border border-slate-800 hover:bg-slate-800 text-slate-300 flex items-center justify-center transition">
+          <i class="fas fa-chevron-right text-xs"></i>
+        </button>
       </div>
     </div>
-  </section>
 
-  <!-- ================= VIDEO SHOWCASE WITH TABS ================= -->
-  <section id="videos" class="py-24 border-t border-slate-900 bg-slate-900/20">
-    <div class="max-w-6xl mx-auto px-6">
-      
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+    <div id="shortsTrack" class="flex gap-5 overflow-x-auto pb-4 scroll-smooth snap-x snap-mandatory">
+      <!-- Short 1 -->
+      <div class="w-60 sm:w-64 shrink-0 snap-start bg-slate-900 border border-slate-800 rounded-3xl p-3 flex flex-col justify-between hover:border-amber-500/40 transition">
+        <div class="relative w-full aspect-[9/16] rounded-2xl overflow-hidden bg-black mb-3">
+          <iframe class="w-full h-full" src="https://www.youtube.com/embed/txXEsO16c3c" title="Change Starts Right Now" allowfullscreen></iframe>
+        </div>
         <div>
-          <h2 class="text-xs uppercase tracking-widest text-amber-400 font-bold mb-2">Watch & Learn</h2>
-          <h3 class="text-3xl font-extrabold text-white">Featured Videos</h3>
-        </div>
-
-        <!-- Filter Buttons -->
-        <div class="flex gap-2 bg-slate-900 p-1.5 rounded-xl border border-slate-800 text-xs font-semibold">
-          <button onclick="filterVideos('all')" id="btn-all" class="px-4 py-2 rounded-lg bg-amber-500 text-black font-bold transition">All</button>
-          <button onclick="filterVideos('shorts')" id="btn-shorts" class="px-4 py-2 rounded-lg text-slate-400 hover:text-white transition">Shorts</button>
-          <button onclick="filterVideos('events')" id="btn-events" class="px-4 py-2 rounded-lg text-slate-400 hover:text-white transition">Events & Full</button>
+          <h4 class="text-xs font-bold text-white truncate">Change Starts Right Now</h4>
+          <a href="https://www.youtube.com/watch?v=txXEsO16c3c" target="_blank" class="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-red-500">
+            <i class="fab fa-youtube"></i> Watch Short
+          </a>
         </div>
       </div>
 
-      <!-- Videos Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="videoGrid">
-        
-        <!-- Video 1: Short -->
-        <div class="video-card shorts bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between hover:border-slate-700 transition">
-          <div class="aspect-video w-full rounded-xl overflow-hidden mb-4 bg-black">
-            <iframe class="w-full h-full" src="https://www.youtube.com/embed/txXEsO16c3c" title="Change Starts Right Now" allowfullscreen></iframe>
-          </div>
-          <div>
-            <span class="text-[11px] font-bold text-amber-400 uppercase tracking-wide">Motivation • Shorts</span>
-            <h4 class="font-bold text-white text-base mt-1 mb-2">Change Starts Right Now</h4>
-            <p class="text-slate-400 text-xs leading-relaxed">Stop waiting for conditions to be perfect. The real shift happens the minute you make a decision.</p>
-          </div>
+      <!-- Short 2 -->
+      <div class="w-60 sm:w-64 shrink-0 snap-start bg-slate-900 border border-slate-800 rounded-3xl p-3 flex flex-col justify-between hover:border-amber-500/40 transition">
+        <div class="relative w-full aspect-[9/16] rounded-2xl overflow-hidden bg-black mb-3">
+          <iframe class="w-full h-full" src="https://www.youtube.com/embed/7931juMhl_M" title="College Major Wisdom" allowfullscreen></iframe>
         </div>
-
-        <!-- Video 2: Short -->
-        <div class="video-card shorts bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between hover:border-slate-700 transition">
-          <div class="aspect-video w-full rounded-xl overflow-hidden mb-4 bg-black">
-            <iframe class="w-full h-full" src="https://www.youtube.com/embed/7931juMhl_M" title="The Secret Behind Your College Major" allowfullscreen></iframe>
-          </div>
-          <div>
-            <span class="text-[11px] font-bold text-amber-400 uppercase tracking-wide">Life Advice • Shorts</span>
-            <h4 class="font-bold text-white text-base mt-1 mb-2">The Secret Behind Your College Major</h4>
-            <p class="text-slate-400 text-xs leading-relaxed">A candid look into academic decisions, career expectations, and making informed choices.</p>
-          </div>
-        </div>
-
-        <!-- Video 3: Event/Faith -->
-        <div class="video-card events bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between hover:border-slate-700 transition">
-          <div class="aspect-video w-full rounded-xl overflow-hidden mb-4 bg-black">
-            <iframe class="w-full h-full" src="https://www.youtube.com/embed/JVQM-QVRKV8" title="Come to Jesus Ministry" allowfullscreen></iframe>
-          </div>
-          <div>
-            <span class="text-[11px] font-bold text-sky-400 uppercase tracking-wide">Ministry • Denver, CO</span>
-            <h4 class="font-bold text-white text-base mt-1 mb-2">Come to Jesus Ministry: Ubatizo</h4>
-            <p class="text-slate-400 text-xs leading-relaxed">Honoring faith traditions, community baptism, and spiritual renewal in Denver, Colorado.</p>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Channel Direct Link -->
-      <div class="mt-12 text-center">
-        <a href="https://www.youtube.com/channel/UCjREHM2Ieny7s2t3VzfFR4Q/videos" target="_blank" 
-           class="inline-flex items-center gap-2 text-sm font-semibold text-slate-300 hover:text-amber-400 transition">
-          <span>Explore all channel uploads directly on YouTube</span>
-          <i class="fas fa-arrow-up-right-from-square text-xs"></i>
-        </a>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ================= PHOTO GALLERY ================= -->
-  <section id="gallery" class="py-24 border-t border-slate-900 max-w-6xl mx-auto px-6">
-    <div class="text-center max-w-xl mx-auto mb-14">
-      <h2 class="text-xs uppercase tracking-widest text-amber-400 font-bold mb-2">Visual Moments</h2>
-      <h3 class="text-3xl font-extrabold text-white">Community & Life Gallery</h3>
-      <p class="text-slate-400 text-sm mt-3">Moments from fellowship, events, and day-to-day work.</p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <!-- PHOTO SPOT: Place 'gallery-1.jpg' in your folder -->
-      <div class="rounded-2xl overflow-hidden border border-slate-800 bg-slate-900 aspect-[4/3] group relative">
-        <img src="gallery-1.jpg" alt="Gallery Photo 1" 
-             class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-             onerror="this.src='https://placehold.co/600x450/1e293b/94a3b8?text=Community+Gathering';">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-5">
-          <p class="text-sm font-semibold text-white">Community & Gatherings</p>
+        <div>
+          <h4 class="text-xs font-bold text-white truncate">The Secret Behind College</h4>
+          <a href="https://www.youtube.com/watch?v=7931juMhl_M" target="_blank" class="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-red-500">
+            <i class="fab fa-youtube"></i> Watch Short
+          </a>
         </div>
       </div>
 
-      <!-- PHOTO SPOT: Place 'gallery-2.jpg' in your folder -->
-      <div class="rounded-2xl overflow-hidden border border-slate-800 bg-slate-900 aspect-[4/3] group relative">
-        <img src="gallery-2.jpg" alt="Gallery Photo 2" 
-             class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-             onerror="this.src='https://placehold.co/600x450/1e293b/94a3b8?text=Ministry+Moments';">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-5">
-          <p class="text-sm font-semibold text-white">Faith & Ministry</p>
+      <!-- Short 3 -->
+      <div class="w-60 sm:w-64 shrink-0 snap-start bg-slate-900 border border-slate-800 rounded-3xl p-3 flex flex-col justify-between hover:border-amber-500/40 transition">
+        <div class="relative w-full aspect-[9/16] rounded-2xl overflow-hidden bg-black mb-3">
+          <iframe class="w-full h-full" src="https://www.youtube.com/embed/t0c3X5bV-5U" title="Wants vs Needs" allowfullscreen></iframe>
         </div>
-      </div>
-
-      <!-- PHOTO SPOT: Place 'gallery-3.jpg' in your folder -->
-      <div class="rounded-2xl overflow-hidden border border-slate-800 bg-slate-900 aspect-[4/3] group relative">
-        <img src="gallery-3.jpg" alt="Gallery Photo 3" 
-             class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-             onerror="this.src='https://placehold.co/600x450/1e293b/94a3b8?text=Behind+The+Lens';">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-5">
-          <p class="text-sm font-semibold text-white">Behind The Lens</p>
+        <div>
+          <h4 class="text-xs font-bold text-white truncate">Wants vs. Needs</h4>
+          <a href="https://www.youtube.com/watch?v=t0c3X5bV-5U" target="_blank" class="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-red-500">
+            <i class="fab fa-youtube"></i> Watch Short
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= FAQ SECTION ================= -->
-  <section id="faq" class="py-24 border-t border-slate-900 bg-slate-900/30">
-    <div class="max-w-4xl mx-auto px-6">
-      <div class="text-center mb-14">
-        <h2 class="text-xs uppercase tracking-widest text-amber-400 font-bold mb-2">Got Questions?</h2>
-        <h3 class="text-3xl font-extrabold text-white">Frequently Asked Questions</h3>
-      </div>
-
-      <div class="space-y-4">
-        <div class="border border-slate-800 rounded-xl p-5 bg-slate-900/60">
-          <h4 class="font-bold text-white text-base mb-2">What topics does Tubaste Yusuphu focus on?</h4>
-          <p class="text-slate-400 text-sm leading-relaxed">
-            Content focuses primarily on personal mindset, life decisions, practical wisdom for daily life, and documenting significant faith and community events.
-          </p>
-        </div>
-
-        <div class="border border-slate-800 rounded-xl p-5 bg-slate-900/60">
-          <h4 class="font-bold text-white text-base mb-2">Are you available for speaking or community events?</h4>
-          <p class="text-slate-400 text-sm leading-relaxed">
-            Yes. You can use the contact form below to submit an inquiry regarding speaking opportunities, event appearances, or community collaborations.
-          </p>
-        </div>
-
-        <div class="border border-slate-800 rounded-xl p-5 bg-slate-900/60">
-          <h4 class="font-bold text-white text-base mb-2">How can I support or stay involved with the channel?</h4>
-          <p class="text-slate-400 text-sm leading-relaxed">
-            Subscribing on YouTube, sharing videos with friends and family, and reaching out through the contact form are the best ways to stay connected.
-          </p>
-        </div>
-      </div>
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" class="py-20 border-t border-slate-900 max-w-3xl mx-auto px-6">
+    <div class="text-center mb-10">
+      <h3 class="text-3xl font-extrabold text-white">Get in Touch</h3>
+      <p class="text-slate-400 text-sm mt-1">For speaking engagements, community events, or questions.</p>
     </div>
-  </section>
-
-  <!-- ================= CONTACT FORM ================= -->
-  <section id="contact" class="py-24 border-t border-slate-900 max-w-3xl mx-auto px-6">
-    <div class="text-center mb-12">
-      <h2 class="text-xs uppercase tracking-widest text-amber-400 font-bold mb-2">Connect Directly</h2>
-      <h3 class="text-3xl font-extrabold text-white">Send a Message</h3>
-      <p class="text-slate-400 text-sm mt-2">Have a question or collaboration proposal? Fill out the details below.</p>
-    </div>
-
-    <form class="space-y-4" onsubmit="event.preventDefault(); alert('Message successfully sent!');">
+    <form class="space-y-4">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label class="block text-xs font-semibold text-slate-400 mb-1.5">Full Name</label>
-          <input type="text" required placeholder="John Doe" 
-                 class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-400 mb-1.5">Email Address</label>
-          <input type="email" required placeholder="john@example.com" 
-                 class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500">
-        </div>
+        <input type="text" required placeholder="Your Name" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none">
+        <input type="email" required placeholder="Your Email" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none">
       </div>
-
-      <div>
-        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Inquiry Type</label>
-        <select class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500">
-          <option value="general">General Question</option>
-          <option value="speaking">Speaking / Event Invitation</option>
-          <option value="collab">Creative Collaboration</option>
-          <option value="prayer">Prayer & Community</option>
-        </select>
-      </div>
-
-      <div>
-        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Your Message</label>
-        <textarea rows="4" required placeholder="How can we help or collaborate?" 
-                  class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500"></textarea>
-      </div>
-
-      <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-3.5 rounded-xl transition duration-200 text-sm shadow-lg shadow-amber-500/20">
-        Submit Inquiry
+      <textarea rows="4" required placeholder="Your message..." class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none"></textarea>
+      <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-3.5 rounded-xl transition text-sm shadow-lg shadow-amber-500/20">
+        Send Message
       </button>
     </form>
   </section>
 
-  <!-- ================= FOOTER ================= -->
-  <footer class="border-t border-slate-900 py-12 text-center text-xs text-slate-500">
-    <div class="flex justify-center space-x-6 mb-6 text-slate-400">
-      <a href="https://www.youtube.com/channel/UCjREHM2Ieny7s2t3VzfFR4Q" target="_blank" class="hover:text-red-500 text-xl transition">
-        <i class="fab fa-youtube"></i>
-      </a>
+  <!-- ================= COMMAND PALETTE MODAL ================= -->
+  <div id="paletteBackdrop" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-start justify-center pt-20 px-4 sm:px-6">
+    <div id="paletteModal" class="w-full max-w-xl bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+      <div class="flex items-center px-4 border-b border-slate-800 bg-slate-950/60">
+        <i class="fas fa-search text-slate-500 mr-3 text-sm"></i>
+        <input type="text" id="paletteSearch" placeholder="Type a page, video, or action..." class="w-full bg-transparent py-4 text-sm text-white placeholder-slate-500 focus:outline-none" onkeyup="filterCommands(this.value)">
+        <span class="text-[10px] bg-slate-800 border border-slate-700 text-slate-400 px-2 py-0.5 rounded font-mono">ESC</span>
+      </div>
+      <div class="max-h-80 overflow-y-auto p-3 space-y-3" id="commandList">
+        <div class="command-group">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500 px-3 mb-1">Navigation</p>
+          <a href="index.html" class="command-item flex items-center justify-between px-3 py-2 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-amber-400 transition text-sm">
+            <span class="flex items-center gap-3"><i class="fas fa-house text-slate-400 w-4"></i> Home</span>
+          </a>
+          <a href="about.html" class="command-item flex items-center justify-between px-3 py-2 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-amber-400 transition text-sm">
+            <span class="flex items-center gap-3"><i class="fas fa-user text-slate-400 w-4"></i> About Me</span>
+          </a>
+          <a href="work.html" class="command-item flex items-center justify-between px-3 py-2 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-amber-400 transition text-sm">
+            <span class="flex items-center gap-3"><i class="fas fa-briefcase text-slate-400 w-4"></i> Work & Speaking</span>
+          </a>
+          <a href="videos.html" class="command-item flex items-center justify-between px-3 py-2 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-amber-400 transition text-sm">
+            <span class="flex items-center gap-3"><i class="fas fa-film text-slate-400 w-4"></i> Videos</span>
+          </a>
+          <a href="community.html" class="command-item flex items-center justify-between px-3 py-2 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-amber-400 transition text-sm">
+            <span class="flex items-center gap-3"><i class="fas fa-church text-slate-400 w-4"></i> Community</span>
+          </a>
+        </div>
+      </div>
+      <div id="paletteEmpty" class="hidden text-center py-6 text-slate-400 text-sm">No matches found.</div>
     </div>
-    <p class="mb-2">© 2026 Tubaste Yusuphu. All rights reserved.</p>
-    <p class="text-slate-600">Empowering individuals through practical wisdom and community connection.</p>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-900 py-10 text-center text-xs text-slate-500">
+    <p>© 2026 Tubaste Yusuphu. All rights reserved.</p>
   </footer>
 
-  <!-- ================= SCRIPTS ================= -->
-  <script>
-    // Mobile navigation toggle
-    const mobileBtn = document.getElementById('mobileMenuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    mobileBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
-
-    // Video filtering logic
-    function filterVideos(category) {
-      const cards = document.querySelectorAll('.video-card');
-      const btnAll = document.getElementById('btn-all');
-      const btnShorts = document.getElementById('btn-shorts');
-      const btnEvents = document.getElementById('btn-events');
-
-      [btnAll, btnShorts, btnEvents].forEach(b => {
-        b.className = 'px-4 py-2 rounded-lg text-slate-400 hover:text-white transition';
-      });
-
-      const activeBtn = document.getElementById('btn-' + category);
-      if (activeBtn) {
-        activeBtn.className = 'px-4 py-2 rounded-lg bg-amber-500 text-black font-bold transition';
-      }
-
-      cards.forEach(card => {
-        if (category === 'all') {
-          card.classList.remove('hidden');
-        } else if (card.classList.contains(category)) {
-          card.classList.remove('hidden');
-        } else {
-          card.classList.add('hidden');
-        }
-      });
-    }
-  </script>
-
+  <script src="script.js"></script>
 </body>
 </html>
+2. work.html (Updated with Speaker Media Kit & Event Packages)
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work & Services | Tubaste Yusuphu</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#0b0f17] text-slate-100 font-sans antialiased selection:bg-amber-500 selection:text-black">
+
+  <!-- ================= NAVBAR ================= -->
+  <nav class="sticky top-0 z-40 backdrop-blur-xl bg-[#0b0f17]/90 border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="profile.jpg" alt="Tubaste Yusuphu" class="w-10 h-10 rounded-full object-cover border border-amber-500/80" onerror="this.src='https://ui-avatars.com/api/?name=Tubaste+Yusuphu&background=f59e0b&color=0b0f17&bold=true';">
+        <span class="text-xl font-extrabold tracking-tight text-white">Tubaste <span class="text-amber-500">Yusuphu</span></span>
+      </a>
+      <div class="hidden md:flex items-center space-x-7 text-sm font-medium text-slate-300">
+        <a href="index.html" class="hover:text-amber-400">Home</a>
+        <a href="about.html" class="hover:text-amber-400">About</a>
+        <a href="work.html" class="text-amber-400 font-bold">Work</a>
+        <a href="videos.html" class="hover:text-amber-400">Videos</a>
+        <a href="community.html" class="hover:text-amber-400">Community</a>
+      </div>
+      <a href="#booking" class="hidden md:inline-block bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-2 rounded-full text-xs">Book Speaking</a>
+    </div>
+  </nav>
+
+  <!-- ================= HERO ================= -->
+  <header class="py-16 px-6 max-w-4xl mx-auto text-center">
+    <span class="inline-block py-1 px-4 mb-3 text-xs font-semibold tracking-wider text-amber-400 uppercase bg-amber-500/10 border border-amber-500/20 rounded-full">
+      Services & Speaking
+    </span>
+    <h1 class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
+      Inspiring Audiences, Capturing Milestones
+    </h1>
+    <p class="text-sm sm:text-base text-slate-400 max-w-2xl mx-auto leading-relaxed">
+      Keynotes, youth mentorship discussions, event hosting, and documentary coverage for faith and community gatherings.
+    </p>
+  </header>
+
+  <!-- ================= SERVICES OFFERED ================= -->
+  <section class="max-w-6xl mx-auto px-6 mb-16">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
+        <i class="fas fa-microphone-lines text-2xl text-amber-400 mb-4 block"></i>
+        <h3 class="text-lg font-bold text-white mb-2">Keynote & Speaking</h3>
+        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          Mindset shifts, discipline, life choices, and faith-centered personal growth for youth and community events.
+        </p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
+        <i class="fas fa-video text-2xl text-sky-400 mb-4 block"></i>
+        <h3 class="text-lg font-bold text-white mb-2">Event Coverage</h3>
+        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          Capturing baptisms, cultural milestone celebrations, and conferences with respectful, high-quality documentation.
+        </p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
+        <i class="fas fa-users-rays text-2xl text-emerald-400 mb-4 block"></i>
+        <h3 class="text-lg font-bold text-white mb-2">Youth Mentorship</h3>
+        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          Facilitating practical workshops for young adults regarding education, discernment, and daily habits.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SPEAKER MEDIA KIT DOWNLOAD ================= -->
+  <section class="max-w-4xl mx-auto px-6 mb-20">
+    <div class="bg-gradient-to-r from-slate-900 via-slate-900/95 to-slate-900 border border-amber-500/30 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
+      <div class="space-y-2 text-center md:text-left">
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-400 bg-amber-500/10 px-3 py-0.5 rounded-full border border-amber-500/20">
+          <i class="fas fa-file-pdf"></i> Event Organizers
+        </span>
+        <h3 class="text-xl sm:text-2xl font-extrabold text-white">Download Speaker Media Kit</h3>
+        <p class="text-xs text-slate-400 leading-relaxed max-w-lg">
+          Get the one-page overview with speaking themes, audience demographics, technical setup, and official headshots.
+        </p>
+      </div>
+      <a href="#download" onclick="alert('Speaker kit requested. Add your direct PDF URL in production.'); return false;" 
+         class="shrink-0 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-3 rounded-xl transition text-xs shadow-lg shadow-amber-500/20">
+        <i class="fas fa-download mr-1.5"></i> Download PDF Kit
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= BOOKING INQUIRY FORM ================= -->
+  <section id="booking" class="max-w-3xl mx-auto px-6 pb-24">
+    <div class="text-center mb-8">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Book an Engagement</h2>
+      <p class="text-xs sm:text-sm text-slate-400 mt-1">Please provide event details and date options below.</p>
+    </div>
+    <form class="space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <input type="text" required placeholder="Organizer / Church Name" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none">
+        <input type="email" required placeholder="Email Address" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none">
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <input type="text" placeholder="Event Location / City" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none">
+        <select class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none">
+          <option>Speaking / Keynote</option>
+          <option>Event Video Documentation</option>
+          <option>Youth Mentorship Session</option>
+          <option>Other Inquiry</option>
+        </select>
+      </div>
+      <textarea rows="4" required placeholder="Tell us about the event, expected audience, and target dates..." class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none"></textarea>
+      <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-3.5 rounded-xl transition text-sm">
+        Submit Booking Request
+      </button>
+    </form>
+  </section>
+
+  <footer class="border-t border-slate-900 py-10 text-center text-xs text-slate-500">
+    <p>© 2026 Tubaste Yusuphu. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+3. script.js (Unified Handler for All Components)
+/**
+ * Tubaste Yusuphu - Official Website Main Script
+ * Handles drawer, alert banner, quotes generator, shorts carousel, command palette, and forms.
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  initMobileMenu();
+  initAlertBanner();
+  initActiveNav();
+  initCommandPalette();
+  initContactForms();
+});
+
+/* ================= 1. MOBILE DRAWER ================= */
+function initMobileMenu() {
+  const btn = document.getElementById('hamburgerBtn');
+  const drawer = document.getElementById('mobileDrawer');
+  const backdrop = document.getElementById('mobileDrawerBackdrop');
+
+  if (!btn || !drawer || !backdrop) return;
+
+  function openDrawer() {
+    btn.classList.add('is-active');
+    btn.setAttribute('aria-expanded', 'true');
+    drawer.classList.remove('translate-x-full');
+    backdrop.classList.remove('opacity-0', 'pointer-events-none');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDrawer() {
+    btn.classList.remove('is-active');
+    btn.setAttribute('aria-expanded', 'false');
+    drawer.classList.add('translate-x-full');
+    backdrop.classList.add('opacity-0', 'pointer-events-none');
+    document.body.style.overflow = '';
+  }
+
+  btn.addEventListener('click', () => {
+    btn.classList.contains('is-active') ? closeDrawer() : openDrawer();
+  });
+
+  backdrop.addEventListener('click', closeDrawer);
+
+  drawer.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', closeDrawer);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && btn.classList.contains('is-active')) closeDrawer();
+  });
+}
+
+/* ================= 2. ALERT BANNER ================= */
+function initAlertBanner() {
+  const banner = document.getElementById('siteAlertBanner');
+  if (banner && sessionStorage.getItem('tubaste_alert_dismissed') === 'true') {
+    banner.style.display = 'none';
+  }
+}
+
+function dismissBanner() {
+  const banner = document.getElementById('siteAlertBanner');
+  if (banner) {
+    banner.style.opacity = '0';
+    banner.style.transform = 'translateY(-100%)';
+    setTimeout(() => { banner.style.display = 'none'; }, 300);
+    sessionStorage.setItem('tubaste_alert_dismissed', 'true');
+  }
+}
+
+/* ================= 3. ACTIVE NAV LINK ================= */
+function initActiveNav() {
+  const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+  const navMap = {
+    'index.html': 'nav-home',
+    'about.html': 'nav-about',
+    'work.html': 'nav-work',
+    'videos.html': 'nav-videos',
+    'community.html': 'nav-community'
+  };
+  const activeId = navMap[currentPath];
+  if (activeId) {
+    const activeLink = document.getElementById(activeId);
+    if (activeLink) {
+      activeLink.classList.remove('text-slate-300');
+      activeLink.classList.add('text-amber-400', 'font-bold');
+    }
+  }
+}
+
+/* ================= 4. DAILY SPARK QUOTE GENERATOR ================= */
+const sparks = [
+  {
+    quote: "Waiting for the perfect moment is just fear wearing a mask. Real change doesn't wait; it starts right now.",
+    source: "Tubaste Yusuphu (from 'Change Starts Right Now')"
+  },
+  {
+    quote: "A college degree gives you knowledge, but your discipline and adaptability decide your impact in life.",
+    source: "Tubaste Yusuphu (from 'The Secret Behind College')"
+  },
+  {
+    quote: "Before you complain about what you don't have, ask yourself: is it a true need, or just a distraction disguised as a want?",
+    source: "Tubaste Yusuphu (from 'Wants vs Needs')"
+  },
+  {
+    quote: "You don't need a thousand people to validate your steps. Faith and continuous effort are enough to move mountains.",
+    source: "Tubaste Yusuphu (Personal Reflection)"
+  }
+];
+
+let currentSparkIndex = 0;
+
+function nextQuote() {
+  const quoteEl = document.getElementById('quoteText');
+  const sourceEl = document.getElementById('quoteSource');
+  if (!quoteEl || !sourceEl) return;
+
+  quoteEl.style.opacity = '0';
+  setTimeout(() => {
+    currentSparkIndex = (currentSparkIndex + 1) % sparks.length;
+    quoteEl.textContent = `"${sparks[currentSparkIndex].quote}"`;
+    sourceEl.textContent = `— ${sparks[currentSparkIndex].source}`;
+    quoteEl.style.opacity = '1';
+  }, 200);
+}
+
+function copyQuote() {
+  const quoteEl = document.getElementById('quoteText');
+  const sourceEl = document.getElementById('quoteSource');
+  if (!quoteEl) return;
+
+  const text = `${quoteEl.textContent} ${sourceEl ? sourceEl.textContent : ''}`;
+  navigator.clipboard.writeText(text).then(() => {
+    const copyText = document.getElementById('copyText');
+    if (copyText) {
+      copyText.textContent = 'Copied!';
+      setTimeout(() => { copyText.textContent = 'Copy'; }, 2000);
+    }
+  });
+}
+
+function shareWhatsApp() {
+  const quoteEl = document.getElementById('quoteText');
+  const sourceEl = document.getElementById('quoteSource');
+  if (!quoteEl) return;
+
+  const text = encodeURIComponent(`${quoteEl.textContent}\n${sourceEl ? sourceEl.textContent : ''}\nVisit: https://www.youtube.com/channel/UCjREHM2Ieny7s2t3VzfFR4Q`);
+  window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
+}
+
+/* ================= 5. SHORTS CAROUSEL SCROLL ================= */
+function scrollShorts(direction) {
+  const track = document.getElementById('shortsTrack');
+  if (!track) return;
+  const scrollAmount = 280;
+  track.scrollBy({
+    left: direction === 'left' ? -scrollAmount : scrollAmount,
+    behavior: 'smooth'
+  });
+}
+
+/* ================= 6. COMMAND PALETTE (CTRL+K) ================= */
+function initCommandPalette() {
+  const backdrop = document.getElementById('paletteBackdrop');
+  if (!backdrop) return;
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      backdrop.classList.contains('hidden') ? openPalette() : closePalette();
+    }
+    if (e.key === 'Escape' && !backdrop.classList.contains('hidden')) {
+      closePalette();
+    }
+  });
+
+  backdrop.addEventListener('click', (e) => {
+    if (e.target === backdrop) closePalette();
+  });
+}
+
+function openPalette() {
+  const backdrop = document.getElementById('paletteBackdrop');
+  const searchInput = document.getElementById('paletteSearch');
+  if (!backdrop || !searchInput) return;
+
+  backdrop.classList.remove('hidden');
+  backdrop.classList.add('flex');
+  searchInput.value = '';
+  filterCommands('');
+  setTimeout(() => searchInput.focus(), 50);
+}
+
+function closePalette() {
+  const backdrop = document.getElementById('paletteBackdrop');
+  if (backdrop) {
+    backdrop.classList.add('hidden');
+    backdrop.classList.remove('flex');
+  }
+}
+
+function filterCommands(query) {
+  const q = query.toLowerCase().trim();
+  const items = document.querySelectorAll('.command-item');
+  let visibleCount = 0;
+
+  items.forEach(item => {
+    const text = item.textContent.toLowerCase();
+    if (text.includes(q)) {
+      item.classList.remove('hidden');
+      visibleCount++;
+    } else {
+      item.classList.add('hidden');
+    }
+  });
+
+  const emptyState = document.getElementById('paletteEmpty');
+  if (emptyState) emptyState.classList.toggle('hidden', visibleCount > 0);
+}
+
+/* ================= 7. FORM SUBMISSION FEEDBACK ================= */
+function initContactForms() {
+  document.querySelectorAll('form').forEach(form => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Thank you! Your submission has been received.');
+      form.reset();
+    });
+  });
+}

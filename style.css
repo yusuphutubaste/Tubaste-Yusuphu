@@ -179,3 +179,46 @@ input:focus, textarea:focus, select:focus {
     color: #000;
   }
 }
+/* ==========================================================================
+   LIGHT MODE OVERRIDES
+   ========================================================================== */
+body.light-theme {
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-card: #f1f5f9;
+  --color-border: #e2e8f0;
+  --color-text-main: #0f172a;
+  --color-text-muted: #64748b;
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+body.light-theme nav,
+body.light-theme footer,
+body.light-theme aside,
+body.light-theme .bg-slate-900,
+body.light-theme .bg-slate-950,
+body.light-theme .bg-\[\#0b0f17\] {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #e2e8f0 !important;
+}
+
+body.light-theme .text-slate-400,
+body.light-theme .text-slate-300 {
+  color: #475569 !important;
+}
+
+body.light-theme .text-white {
+  color: #0f172a !important;
+}
+
+body.light-theme .border-slate-800 {
+  border-color: #e2e8f0 !important;
+}
+
+body.light-theme ::selection {
+  background-color: #f59e0b;
+  color: #0f172a;
+}
+

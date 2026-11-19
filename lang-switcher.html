@@ -1,0 +1,402 @@
+<!-- ================= GLOBAL MULTI-LANGUAGE TRANSLATOR SWITCHER ================= -->
+
+<!-- 1. The Language Trigger Button in Navbar -->
+<div class="relative inline-block text-left" id="langSelectorContainer">
+  <button id="langModalBtn" type="button" onclick="toggleLangModal()"
+          class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white px-3.5 py-1.5 rounded-full text-xs font-medium transition shadow-sm">
+    <i class="fas fa-globe text-amber-400 text-xs"></i>
+    <span id="currentLangLabel">Language</span>
+    <i class="fas fa-chevron-down text-[10px] text-slate-500"></i>
+  </button>
+</div>
+
+<!-- 2. Language Selection Modal / Popup -->
+<div id="langModalBackdrop" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
+  <div id="langModalCard" class="w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+    
+    <!-- Modal Header -->
+    <div class="p-5 border-b border-slate-800 flex items-center justify-between bg-slate-950/60">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-sm font-bold">
+          <i class="fas fa-globe"></i>
+        </div>
+        <div>
+          <h3 class="text-sm font-bold text-white">Select Your Language</h3>
+          <p class="text-[11px] text-slate-400">Choose from major world and regional languages</p>
+        </div>
+      </div>
+      <button onclick="toggleLangModal()" class="text-slate-400 hover:text-white p-2 rounded-xl hover:bg-slate-800 transition">
+        <i class="fas fa-times text-sm"></i>
+      </button>
+    </div>
+
+    <!-- Search Input -->
+    <div class="px-5 py-3 border-b border-slate-800/80 bg-slate-900">
+      <div class="relative">
+        <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+        <input type="text" id="langSearchInput" onkeyup="filterLanguages(this.value)"
+               placeholder="Search by language (e.g. Swahili, French, Lingala, Spanish)..." 
+               class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500/60">
+      </div>
+    </div>
+
+    <!-- Region Category Tabs -->
+    <div class="flex gap-2 px-5 py-2.5 border-b border-slate-800/80 bg-slate-950/40 overflow-x-auto text-[11px]">
+      <button onclick="filterRegion('all')" class="region-tab px-3 py-1 rounded-full bg-amber-500 text-black font-bold whitespace-nowrap" id="tab-all">All</button>
+      <button onclick="filterRegion('africa')" class="region-tab px-3 py-1 rounded-full bg-slate-800 text-slate-300 hover:text-white whitespace-nowrap" id="tab-africa">Africa</button>
+      <button onclick="filterRegion('europe')" class="region-tab px-3 py-1 rounded-full bg-slate-800 text-slate-300 hover:text-white whitespace-nowrap" id="tab-europe">Europe</button>
+      <button onclick="filterRegion('asia')" class="region-tab px-3 py-1 rounded-full bg-slate-800 text-slate-300 hover:text-white whitespace-nowrap" id="tab-asia">Asia</button>
+      <button onclick="filterRegion('americas')" class="region-tab px-3 py-1 rounded-full bg-slate-800 text-slate-300 hover:text-white whitespace-nowrap" id="tab-americas">Americas</button>
+      <button onclick="filterRegion('mideast')" class="region-tab px-3 py-1 rounded-full bg-slate-800 text-slate-300 hover:text-white whitespace-nowrap" id="tab-mideast">Middle East</button>
+    </div>
+
+    <!-- Languages Grid -->
+    <div class="overflow-y-auto p-4 grid grid-cols-2 sm:grid-cols-3 gap-2" id="languagesGrid">
+      
+      <!-- SUB-SAHARAN AFRICA -->
+      <button onclick="setLanguage('sw', 'Swahili (Kiswahili)', '🇹🇿')" class="lang-card africa flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-800 text-left transition">
+        <span class="text-lg">🇹🇿</span>
+        <div class="truncate">
+          <p class="text-xs font-semibold text-white">Kiswahili</p>
+          <span class="text-[10px] text-amber-400">Swahili</span>
+        </div>
+      </button>
+
+      <button onclick="setLanguage('ln', 'Lingála', '🇨🇩')" class="lang-card africa flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-800 text-left transition">
+        <span class="text-lg">🇨🇩</span>
+        <div class="truncate">
+          <p class="text-xs font-semibold text-white">Lingála</p>
+          <span class="text-[10px] text-slate-400">Lingala</span>
+        </div>
+      </button>
+
+      <button onclick="setLanguage('rw', 'Kinyarwanda', '🇷🇼')" class="lang-card africa flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-800 text-left transition">
+        <span class="text-lg">🇷🇼</span>
+        <div class="truncate">
+          <p class="text-xs font-semibold text-white">Kinyarwanda</p>
+          <span class="text-[10px] text-slate-400">Rwanda</span>
+        </div>
+      </button>
+
+      <button onclick="setLanguage('rn', 'Kirundi', '🇧🇮')" class="lang-card africa flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-800 text-left transition">
+        <span class="text-lg">🇧🇮</span>
+        <div class="truncate">
+          <p class="text-xs font-semibold text-white">Kirundi</p>
+          <span class="text-[10px] text-slate-400">Burundi</span>
+        </div>
+      </button>
+
+      <button onclick="setLanguage('am', 'Amharic', '🇪🇹')" class="lang-card africa flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-800 text-left transition">
+        <span class="text-lg">🇪🇹</span>
+        <div class="truncate">
+          <p class="text-xs font-semibold text-white">አማርኛ</p>
+          <span class="text-[10px] text-slate-400">Amharic</span>
+        </div>
+      </button>
+
+      <button onclick="setLanguage('yo', 'Yorùbá', '🇳🇬')" class="lang-card africa flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-800 text-left transition">
+        <span class="text-lg">🇳🇬</span>
+        <div class="truncate">
+          <p class="text-xs font-semibold text-white">Yorùbá</p>
+          <span class="text-[10px] text-slate-400">Yoruba</span>
+        </div>
+      </button>
+
+      <button onclick="setLanguage('ig', 'Igbo', '🇳🇬')" class="lang-card africa flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-800 text-left transition">
+        <span class="text-lg">🇳🇬</span>
+        <div class="truncate">
+          <p class="text-xs font-semibold text-white">Asụsụ Igbo</p>
+          <span class="text-[10px] text-slate-400">Igbo</span>
+        </div>
+      </button>
+
+      <button onclick="setLanguage('ha', 'Hausa', '🇳🇬')" class="lang-card africa flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-800 text-left transition">
+        <span class="text-lg">🇳🇬</span>
+        <div class="truncate">
+          <p class="text-xs font-semibold text-white">Harshen Hausa</p>
+          <span class="text-[10px] text-slate-400">Hausa</span>
+        </div>
+      </button>
+
+      <button onclick="setLanguage('zu', 'isiZulu', '🇿🇦')" class="lang-card africa flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-800 text-left transition">
+        <span class="text-lg">🇿🇦</span>
+        <div class="truncate">
+          <p class="text-xs font-semibold text-white">isiZulu</p>
+          <span class="text-[10px] text-slate-400">Zulu</span>
+        </div>
+      </button>
+
+      <button onclick="setLanguage('xh', 'isiXhosa', '🇿🇦')" class="lang-card africa flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-800 text-left transition">
+        <span class="text-lg">🇿🇦</span>
+        <div class="truncate">
+          <p class="text-xs font-semibold text-white">isiXhosa</p>
+          <span class="text-[10px] text-slate-400">Xhosa</span>
+        </div>
+      </button>
+
+      <button onclick="setLanguage('so', 'Somali', '🇸🇴')" class="lang-card africa flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-800 text-left transition">
+        <span class="text-lg">🇸🇴</span>
+        <div class="truncate">
+          <p class="text-xs font-semibold text-white">Soomaaliga</p>
+          <span class="text-[10px] text-slate-400">Somali</span>
+        </div>
+      </button>
+
+      <!-- EUROPE -->
+      <button onclick="setLanguage('en', 'English', '🇺🇸')" class="lang-card europe flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-800 text-left transition">
+        <span class="text-lg">🇺🇸</span>
+        <div class="truncate">
+          <p class="text-xs font-semibold text-white">English</p>
+          <span class="text-[10px] text-slate-400">Default</span>
+        </div>
+      </button>
+
+      <button onclick="setLanguage('fr', 'Français', '🇫🇷')" class="lang-card europe flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-800 text-left transition">
+        <span class="text-lg">🇫🇷</span>
+        <div class="truncate">
+          <p class="text-xs font-semibold text-white">Français</p>
+          <span class="text-[10px] text-slate-400">French</span>
+        </div>
+      </button>
+
+      <button onclick="setLanguage('es', 'Español', '🇪🇸')" class="lang-card europe americas flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-800 text-left transition">
+        <span class="text-lg">🇪🇸</span>
+        <div class="truncate">
+          <p class="text-xs font-semibold text-white">Español</p>
+          <span class="text-[10px] text-slate-400">Spanish</span>
+        </div>
+      </button>
+
+      <button onclick="setLanguage('pt', 'Português', '🇵🇹')" class="lang-card europe americas flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-800 text-left transition">
+        <span class="text-lg">🇵🇹</span>
+        <div class="truncate">
+          <p class="text-xs font-semibold text-white">Português</p>
+          <span class="text-[10px] text-slate-400">Portuguese</span>
+        </div>
+      </button>
+
+      <button onclick="setLanguage('de', 'Deutsch', '🇩🇪')" class="lang-card europe flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-800 text-left transition">
+        <span class="text-lg">🇩🇪</span>
+        <div class="truncate">
+          <p class="text-xs font-semibold text-white">Deutsch</p>
+          <span class="text-[10px] text-slate-400">German</span>
+        </div>
+      </button>
+
+      <button onclick="setLanguage('it', 'Italiano', '🇮🇹')" class="lang-card europe flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-800 text-left transition">
+        <span class="text-lg">🇮🇹</span>
+        <div class="truncate">
+          <p class="text-xs font-semibold text-white">Italiano</p>
+          <span class="text-[10px] text-slate-400">Italian</span>
+        </div>
+      </button>
+
+      <button onclick="setLanguage('ru', 'Русский', '🇷🇺')" class="lang-card europe flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-800 text-left transition">
+        <span class="text-lg">🇷🇺</span>
+        <div class="truncate">
+          <p class="text-xs font-semibold text-white">Русский</p>
+          <span class="text-[10px] text-slate-400">Russian</span>
+        </div>
+      </button>
+
+      <button onclick="setLanguage('pl', 'Polski', '🇵🇱')" class="lang-card europe flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-800 text-left transition">
+        <span class="text-lg">🇵🇱</span>
+        <div class="truncate">
+          <p class="text-xs font-semibold text-white">Polski</p>
+          <span class="text-[10px] text-slate-400">Polish</span>
+        </div>
+      </button>
+
+      <button onclick="setLanguage('nl', 'Nederlands', '🇳🇱')" class="lang-card europe flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-800 text-left transition">
+        <span class="text-lg">🇳🇱</span>
+        <div class="truncate">
+          <p class="text-xs font-semibold text-white">Nederlands</p>
+          <span class="text-[10px] text-slate-400">Dutch</span>
+        </div>
+      </button>
+
+      <!-- ASIA -->
+      <button onclick="setLanguage('zh-CN', 'Chinese (Simplified)', '🇨🇳')" class="lang-card asia flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-800 text-left transition">
+        <span class="text-lg">🇨🇳</span>
+        <div class="truncate">
+          <p class="text-xs font-semibold text-white">中文 (简体)</p>
+          <span class="text-[10px] text-slate-400">Mandarin</span>
+        </div>
+      </button>
+
+      <button onclick="setLanguage('hi', 'Hindi', '🇮🇳')" class="lang-card asia flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-800 text-left transition">
+        <span class="text-lg">🇮🇳</span>
+        <div class="truncate">
+          <p class="text-xs font-semibold text-white">हिन्दी</p>
+          <span class="text-[10px] text-slate-400">Hindi</span>
+        </div>
+      </button>
+
+      <button onclick="setLanguage('ja', 'Japanese', '🇯🇵')" class="lang-card asia flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-800 text-left transition">
+        <span class="text-lg">🇯🇵</span>
+        <div class="truncate">
+          <p class="text-xs font-semibold text-white">日本語</p>
+          <span class="text-[10px] text-slate-400">Japanese</span>
+        </div>
+      </button>
+
+      <button onclick="setLanguage('ko', 'Korean', '🇰🇷')" class="lang-card asia flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-800 text-left transition">
+        <span class="text-lg">🇰🇷</span>
+        <div class="truncate">
+          <p class="text-xs font-semibold text-white">한국어</p>
+          <span class="text-[10px] text-slate-400">Korean</span>
+        </div>
+      </button>
+
+      <button onclick="setLanguage('tl', 'Tagalog', '🇵🇭')" class="lang-card asia flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-800 text-left transition">
+        <span class="text-lg">🇵🇭</span>
+        <div class="truncate">
+          <p class="text-xs font-semibold text-white">Tagalog / Filipino</p>
+          <span class="text-[10px] text-slate-400">Philippines</span>
+        </div>
+      </button>
+
+      <button onclick="setLanguage('id', 'Bahasa Indonesia', '🇮🇩')" class="lang-card asia flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-800 text-left transition">
+        <span class="text-lg">🇮🇩</span>
+        <div class="truncate">
+          <p class="text-xs font-semibold text-white">Bahasa Indonesia</p>
+          <span class="text-[10px] text-slate-400">Indonesian</span>
+        </div>
+      </button>
+
+      <button onclick="setLanguage('vi', 'Tiếng Việt', '🇻🇳')" class="lang-card asia flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-800 text-left transition">
+        <span class="text-lg">🇻🇳</span>
+        <div class="truncate">
+          <p class="text-xs font-semibold text-white">Tiếng Việt</p>
+          <span class="text-[10px] text-slate-400">Vietnamese</span>
+        </div>
+      </button>
+
+      <!-- MIDDLE EAST & NORTH AFRICA -->
+      <button onclick="setLanguage('ar', 'العربية', '🇸🇦')" class="lang-card mideast flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-800 text-left transition">
+        <span class="text-lg">🇸🇦</span>
+        <div class="truncate">
+          <p class="text-xs font-semibold text-white">العربية</p>
+          <span class="text-[10px] text-slate-400">Arabic</span>
+        </div>
+      </button>
+
+      <button onclick="setLanguage('tr', 'Türkçe', '🇹🇷')" class="lang-card mideast europe flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-800 text-left transition">
+        <span class="text-lg">🇹🇷</span>
+        <div class="truncate">
+          <p class="text-xs font-semibold text-white">Türkçe</p>
+          <span class="text-[10px] text-slate-400">Turkish</span>
+        </div>
+      </button>
+
+      <button onclick="setLanguage('fa', 'فارسی', '🇮🇷')" class="lang-card mideast flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-800 text-left transition">
+        <span class="text-lg">🇮🇷</span>
+        <div class="truncate">
+          <p class="text-xs font-semibold text-white">فارسی</p>
+          <span class="text-[10px] text-slate-400">Persian / Farsi</span>
+        </div>
+      </button>
+
+      <button onclick="setLanguage('ht', 'Kreyòl Ayisyen', '🇭🇹')" class="lang-card americas flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-slate-800 text-left transition">
+        <span class="text-lg">🇭🇹</span>
+        <div class="truncate">
+          <p class="text-xs font-semibold text-white">Kreyòl Ayisyen</p>
+          <span class="text-[10px] text-slate-400">Haitian Creole</span>
+        </div>
+      </button>
+
+    </div>
+
+    <!-- Hidden native Google Translate element (custom styled out of view) -->
+    <div id="google_translate_element" class="hidden"></div>
+
+  </div>
+</div>
+
+<!-- Styling to hide the default bulky Google Translate top banner -->
+<style>
+  .goog-te-banner-frame.skiptranslate {
+    display: none !important;
+  }
+  body {
+    top: 0px !important;
+  }
+  #goog-gt-tt {
+    display: none !important;
+  }
+  .goog-text-highlight {
+    background-color: transparent !important;
+    box-shadow: none !important;
+  }
+</style>
+
+<!-- Google Translate Core Script & Switching Logic -->
+<script type="text/javascript">
+  function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+      pageLanguage: 'en',
+      autoDisplay: false
+    }, 'google_translate_element');
+  }
+
+  function toggleLangModal() {
+    const modal = document.getElementById('langModalBackdrop');
+    modal.classList.toggle('hidden');
+    modal.classList.toggle('flex');
+    if (!modal.classList.contains('hidden')) {
+      document.getElementById('langSearchInput').focus();
+    }
+  }
+
+  // Close modal when clicking outside
+  document.getElementById('langModalBackdrop').addEventListener('click', function(e) {
+    if (e.target === this) toggleLangModal();
+  });
+
+  // Switch the language
+  function setLanguage(langCode, langName, flag) {
+    // Set cookie that Google Translate checks
+    document.cookie = `googtrans=/en/${langCode}; path=/; domain=${window.location.hostname}`;
+    document.cookie = `googtrans=/en/${langCode}; path=/;`;
+    
+    // Update button text in the navbar
+    const label = document.getElementById('currentLangLabel');
+    if (label) {
+      label.innerHTML = `${flag} ${langName.split(' ')[0]}`;
+    }
+
+    toggleLangModal();
+    // Reload to apply translation smoothly
+    window.location.reload();
+  }
+
+  // Live filter search
+  function filterLanguages(query) {
+    const q = query.toLowerCase().trim();
+    const cards = document.querySelectorAll('.lang-card');
+    cards.forEach(card => {
+      const text = card.textContent.toLowerCase();
+      card.style.display = text.includes(q) ? 'flex' : 'none';
+    });
+  }
+
+  // Region filter tabs
+  function filterRegion(region) {
+    document.querySelectorAll('.region-tab').forEach(t => {
+      t.className = 'region-tab px-3 py-1 rounded-full bg-slate-800 text-slate-300 hover:text-white whitespace-nowrap';
+    });
+    document.getElementById('tab-' + region).className = 'region-tab px-3 py-1 rounded-full bg-amber-500 text-black font-bold whitespace-nowrap';
+
+    const cards = document.querySelectorAll('.lang-card');
+    cards.forEach(card => {
+      if (region === 'all' || card.classList.contains(region)) {
+        card.style.display = 'flex';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+</script>
+
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<!-- ================= END LANGUAGE TRANSLATOR ================= -->

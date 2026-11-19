@@ -253,3 +253,35 @@ function initContactForms() {
     });
   });
 }
+/* ==========================================================================
+   LIGHT / DARK THEME SWITCHER
+   ========================================================================== */
+function initTheme() {
+  const savedTheme = localStorage.getItem('tubaste_theme') || 'dark';
+  applyTheme(savedTheme);
+}
+
+function toggleTheme() {
+  const isLight = document.body.classList.contains('light-theme');
+  const newTheme = isLight ? 'dark' : 'light';
+  applyTheme(newTheme);
+}
+
+function applyTheme(theme) {
+  const icon = document.getElementById('themeIcon');
+  if (theme === 'light') {
+    document.body.classList.add('light-theme');
+    if (icon) {
+      icon.className = 'fas fa-moon text-sm';
+    }
+  } else {
+    document.body.classList.remove('light-theme');
+    if (icon) {
+      icon.className = 'fas fa-sun text-sm';
+    }
+  }
+  localStorage.setItem('tubaste_theme', theme);
+}
+
+// Run immediately when page loads
+document.addEventListener('DOMContentLoaded', initTheme);
