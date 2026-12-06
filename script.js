@@ -1,257 +1,102 @@
-/**
- * Tubaste Yusuphu - Official Website Main Script
- * Handles navigation, mobile drawer, video filtering, search, alert banner, and command palette.
- */
-
+/** Shared behavior for legacy pages that include script.js. */
 document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
   initAlertBanner();
   initActiveNav();
   initCommandPalette();
   initContactForms();
+  loadLanguageSwitcher();
 });
 
-/* ==========================================================================
-   1. MOBILE MENU & HAMBURGER DRAWER
-   ========================================================================== */
+function loadLanguageSwitcher() {
+  if (document.getElementById('tubasteLanguageSwitcher') || document.querySelector('script[src$="/language.js"],script[src="language.js"]')) return;
+  const script = document.createElement('script');
+  script.src = 'language.js';
+  script.async = true;
+  document.head.appendChild(script);
+}
+
 function initMobileMenu() {
-  const hamburgerBtn = document.getElementById('hamburgerBtn') || document.getElementById('mobileMenuBtn');
+  const button = document.getElementById('hamburgerBtn') || document.getElementById('mobileMenuBtn') || document.getElementById('globalMobileMenuBtn');
   const drawer = document.getElementById('mobileDrawer');
   const backdrop = document.getElementById('mobileDrawerBackdrop');
-  const mobileMenuDropdown = document.getElementById('mobileMenu') || document.getElementById('globalMobileMenu');
-
-  // Simple dropdown fallback toggle
-  if (hamburgerBtn && mobileMenuDropdown && !drawer) {
-    hamburgerBtn.addEventListener('click', () => {
-      mobileMenuDropdown.classList.toggle('hidden');
+  const menu = document.getElementById('mobileMenu') || document.getElementById('globalMobileMenu');
+  if (!button) return;
+  if (drawer && backdrop) {
+    const close = () => {
+      button.classList.remove('is-active'); button.setAttribute('aria-expanded','false');
+      drawer.classList.add('translate-x-full'); backdrop.classList.add('opacity-0','pointer-events-none'); document.body.style.overflow='';
+    };
+    button.addEventListener('click', () => {
+      if (button.classList.contains('is-active')) close();
+      else { button.classList.add('is-active'); button.setAttribute('aria-expanded','true'); drawer.classList.remove('translate-x-full'); backdrop.classList.remove('opacity-0','pointer-events-none'); document.body.style.overflow='hidden'; }
     });
-    return;
-  }
-
-  // Off-canvas slide-out drawer implementation
-  if (hamburgerBtn && drawer && backdrop) {
-    function openDrawer() {
-      hamburgerBtn.classList.add('is-active');
-      hamburgerBtn.setAttribute('aria-expanded', 'true');
-      drawer.classList.remove('translate-x-full');
-      backdrop.classList.remove('opacity-0', 'pointer-events-none');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeDrawer() {
-      hamburgerBtn.classList.remove('is-active');
-      hamburgerBtn.setAttribute('aria-expanded', 'false');
-      drawer.classList.add('translate-x-full');
-      backdrop.classList.add('opacity-0', 'pointer-events-none');
-      document.body.style.overflow = '';
-    }
-
-    function toggleDrawer() {
-      const isOpen = hamburgerBtn.classList.contains('is-active');
-      isOpen ? closeDrawer() : openDrawer();
-    }
-
-    hamburgerBtn.addEventListener('click', toggleDrawer);
-    backdrop.addEventListener('click', closeDrawer);
-
-    // Close when any link inside drawer is clicked
-    drawer.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click',close);
+    drawer.querySelectorAll('a').forEach(link=>link.addEventListener('click',close));
+    document.addEventListener('keydown',event=>{if(event.key==='Escape')close();});
+  } else if (menu) {
+    button.addEventListener('click', () => {
+      const hidden = menu.classList.toggle('hidden');
+      button.setAttribute('aria-expanded',String(!hidden));
     });
-
-    // Close on Escape key
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && hamburgerBtn.classList.contains('is-active')) {
-        closeDrawer();
-      }
-    });
+    menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{menu.classList.add('hidden');button.setAttribute('aria-expanded','false');}));
   }
 }
 
-/* ==========================================================================
-   2. TOP ALERT BANNER (With Session Memory)
-   ========================================================================== */
 function initAlertBanner() {
-  const banner = document.getElementById('siteAlertBanner');
-  if (!banner) return;
-
-  if (sessionStorage.getItem('tubaste_alert_dismissed') === 'true') {
-    banner.style.display = 'none';
-  }
+  const banner=document.getElementById('siteAlertBanner');
+  if (banner && sessionStorage.getItem('tubaste_alert_dismissed')==='true') banner.style.display='none';
 }
-
 function dismissBanner() {
-  const banner = document.getElementById('siteAlertBanner');
-  if (banner) {
-    banner.style.opacity = '0';
-    banner.style.transform = 'translateY(-100%)';
-    setTimeout(() => {
-      banner.style.display = 'none';
-    }, 300);
-    sessionStorage.setItem('tubaste_alert_dismissed', 'true');
-  }
+  const banner=document.getElementById('siteAlertBanner'); if(!banner)return;
+  banner.style.opacity='0';banner.style.transform='translateY(-100%)';
+  setTimeout(()=>{banner.style.display='none';},300);sessionStorage.setItem('tubaste_alert_dismissed','true');
 }
-
-/* ==========================================================================
-   3. ACTIVE NAVIGATION LINK HIGHLIGHTER
-   ========================================================================== */
 function initActiveNav() {
-  const currentPath = window.location.pathname.split('/').pop() || 'index.html';
-  const navMap = {
-    'index.html': 'nav-home',
-    'about.html': 'nav-about',
-    'work.html': 'nav-work',
-    'videos.html': 'nav-videos',
-    'community.html': 'nav-community'
-  };
-
-  const activeId = navMap[currentPath];
-  if (activeId) {
-    const activeLink = document.getElementById(activeId);
-    if (activeLink) {
-      activeLink.classList.remove('text-slate-300');
-      activeLink.classList.add('text-amber-400', 'font-bold');
-    }
-  }
+  const path=location.pathname.split('/').pop()||'index.html';
+  const ids={'index.html':'nav-home','about.html':'nav-about','work.html':'nav-work','videos.html':'nav-videos','community.html':'nav-community'};
+  const link=document.getElementById(ids[path]);
+  if(link){link.classList.remove('text-slate-300');link.classList.add('text-amber-400','font-bold');}
 }
 
-/* ==========================================================================
-   4. VIDEO FILTERING & SEARCH (For videos.html and index.html)
-   ========================================================================== */
-let activeVideoCategory = 'all';
-
+let activeVideoCategory='all';
 function filterVideos(category) {
-  activeVideoCategory = category;
-  const filterButtons = document.querySelectorAll('[id^="btn-"]');
-
-  filterButtons.forEach(btn => {
-    if (btn.id === 'btn-' + category) {
-      btn.className = 'px-4 py-2 rounded-lg bg-amber-500 text-black font-bold transition';
-    } else {
-      btn.className = 'px-4 py-2 rounded-lg bg-slate-900 text-slate-400 hover:text-white border border-slate-800 transition';
-    }
+  activeVideoCategory=category;
+  document.querySelectorAll('[id^="btn-"]').forEach(button=>{
+    const active=button.id==='btn-'+category;
+    button.classList.toggle('bg-amber-500',active);button.classList.toggle('text-black',active);button.classList.toggle('font-bold',active);
+    if(!active)button.classList.add('text-slate-400');
   });
-
   applyVideoFilters();
 }
-
-function searchVideos() {
-  applyVideoFilters();
+function searchVideos(){applyVideoFilters();}
+function applyVideoFilters(){
+  const query=(document.getElementById('videoSearch')?.value||'').trim().toLowerCase();let count=0;
+  document.querySelectorAll('.video-item,.video-card').forEach(card=>{
+    const title=card.querySelector('.video-title,h4')?.textContent.toLowerCase()||card.textContent.toLowerCase();
+    const match=(activeVideoCategory==='all'||card.classList.contains(activeVideoCategory))&&title.includes(query);
+    card.classList.toggle('hidden',!match);if(match)count++;
+  });
+  document.getElementById('noResults')?.classList.toggle('hidden',count>0);
 }
+function clearSearch(){const input=document.getElementById('videoSearch');if(input)input.value='';filterVideos('all');}
 
-function applyVideoFilters() {
-  const searchInput = document.getElementById('videoSearch');
-  const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
-  const cards = document.querySelectorAll('.video-item, .video-card');
-  let visibleCount = 0;
-
-  cards.forEach(card => {
-    const titleEl = card.querySelector('.video-title, h4');
-    const titleText = titleEl ? titleEl.textContent.toLowerCase() : '';
-    const matchesCategory = (activeVideoCategory === 'all' || card.classList.contains(activeVideoCategory));
-    const matchesSearch = titleText.includes(query);
-
-    if (matchesCategory && matchesSearch) {
-      card.classList.remove('hidden');
-      visibleCount++;
-    } else {
-      card.classList.add('hidden');
+function initCommandPalette(){
+  document.addEventListener('keydown',event=>{
+    if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'){
+      const backdrop=document.getElementById('paletteBackdrop');if(!backdrop)return;
+      event.preventDefault();if(typeof window.openPalette==='function')window.openPalette();
     }
   });
-
-  const noResultsEl = document.getElementById('noResults');
-  if (noResultsEl) {
-    noResultsEl.classList.toggle('hidden', visibleCount > 0);
-  }
 }
-
-function clearSearch() {
-  const searchInput = document.getElementById('videoSearch');
-  if (searchInput) searchInput.value = '';
-  filterVideos('all');
-}
-
-/* ==========================================================================
-   5. COMMAND PALETTE MODAL (Ctrl+K / Cmd+K)
-   ========================================================================== */
-function initCommandPalette() {
-  const backdrop = document.getElementById('paletteBackdrop');
-  if (!backdrop) return;
-
-  document.addEventListener('keydown', (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      backdrop.classList.contains('hidden') ? openPalette() : closePalette();
-    }
-    if (e.key === 'Escape' && !backdrop.classList.contains('hidden')) {
-      closePalette();
-    }
-  });
-
-  backdrop.addEventListener('click', (e) => {
-    if (e.target === backdrop) closePalette();
-  });
-}
-
-function openPalette() {
-  const backdrop = document.getElementById('paletteBackdrop');
-  const searchInput = document.getElementById('paletteSearch');
-  if (!backdrop || !searchInput) return;
-
-  backdrop.classList.remove('hidden');
-  backdrop.classList.add('flex');
-  searchInput.value = '';
-  filterCommands('');
-  setTimeout(() => searchInput.focus(), 50);
-}
-
-function closePalette() {
-  const backdrop = document.getElementById('paletteBackdrop');
-  if (!backdrop) return;
-  backdrop.classList.add('hidden');
-  backdrop.classList.remove('flex');
-}
-
-function filterCommands(query) {
-  const q = query.toLowerCase().trim();
-  const items = document.querySelectorAll('.command-item');
-  const groups = document.querySelectorAll('.command-group');
-  let visibleCount = 0;
-
-  items.forEach(item => {
-    const text = item.textContent.toLowerCase();
-    if (text.includes(q)) {
-      item.classList.remove('hidden');
-      visibleCount++;
-    } else {
-      item.classList.add('hidden');
-    }
-  });
-
-  groups.forEach(group => {
-    const hasVisible = group.querySelectorAll('.command-item:not(.hidden)').length > 0;
-    group.style.display = hasVisible ? 'block' : 'none';
-  });
-
-  const emptyState = document.getElementById('paletteEmpty');
-  if (emptyState) {
-    emptyState.classList.toggle('hidden', visibleCount > 0);
-  }
-}
-
-/* ==========================================================================
-   6. CONTACT & BOOKING FORM HANDLERS
-   ========================================================================== */
-function initContactForms() {
-  const forms = document.querySelectorAll('form');
-  forms.forEach(form => {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const formType = form.querySelector('select') ? form.querySelector('select').value : 'message';
-      alert('Thank you! Your ' + formType + ' has been submitted successfully.');
-      form.reset();
-    });
-  });
+function initContactForms(){
+  document.querySelectorAll('form[data-mailto]').forEach(form=>form.addEventListener('submit',event=>{
+    event.preventDefault();if(!form.reportValidity())return;
+    const entries=Array.from(new FormData(form).entries());
+    const subject=encodeURIComponent(entries.find(([key])=>/subject|inquiry/i.test(key))?.[1]||'Website inquiry');
+    const body=encodeURIComponent(entries.map(([key,value])=>`${key}: ${String(value).trim()}`).join('\n\n'));
+    location.href=`mailto:yusuphutubasteebrainy@gmail.com?subject=${subject}&body=${body}`;
+  }));
 }
 /* ==========================================================================
    LIGHT / DARK THEME SWITCHER
